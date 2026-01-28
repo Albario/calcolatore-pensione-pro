@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulatore Pensione e Interesse Composto</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    
+
+    <div class="container">
+        
+    <h1>Simulatore di Libertà Finanziaria</h1>
+<?----------spazio pubblicità 1------------------->
+    <div class="ad-space ad-top">
+        <span class="ad-label"></span>
+        <div class="ad-placeholder"></div>
+    </div>
+   
+    
+    <div class="intro-seo" style="text-align: center; margin-bottom: 30px; color: #4b5563;">
+        <p>
+            Stai pianificando la tua <strong>pensione integrativa</strong>? 
+            Scopri come l'<strong>interesse composto</strong> può trasformare piccoli risparmi mensili in un capitale solido. 
+            Inserisci i tuoi dati e visualizza istantaneamente la tua proiezione futura.
+    </div>
+
+        <div class="calculator-grid">
+            <div class="input-section">
+                <div class="input-group">
+                    <label>Età Attuale</label>
+                    <input type="number" id="currentAge" value="25">
+                </div>
+                <div class="input-group">
+                    <label>Età Pensionamento</label>
+                    <input type="number" id="retirementAge" value="67">
+                </div>
+                <div class="input-group">
+                    <label>Capitale Iniziale (€)</label>
+                    <input type="number" id="initialCapital" value="5000">
+                </div>
+                <div class="input-group">
+                    <label>Risparmio Mensile (€)</label>
+                    <input type="number" id="monthlyDeposit" value="200">
+                </div>
+                <div class="input-group">
+                    <label>Rendimento Annuo Stimato (%)</label>
+                    <input type="number" id="annualReturn" value="7">
+                </div>
+                                <?--------------------publicità2------------------>
+                <div class="ad-space ad-result">
+                    <div class="ad-placeholder"></div>
+                </div>
+                <button onclick="calculate()">Calcola Proiezione</button>
+            </div>
+
+
+            <div class="result-section">
+
+
+                <h3>Capitale a <span id="displayRetirementAge">67</span> anni:</h3>
+                <div class="total-amount" id="totalResult">€ 0</div>
+                
+                <div class="chart-container" style="position: relative; height:250px; width:100%;">
+                    <canvas id="growthChart"></canvas>
+                </div>
+
+                <button onclick="generatePDF()" class="pdf-button" style="background: var(--accent); margin-top: 50px;">
+                    Scarica Report PDF
+                </button>
+
+                <div class="cta-box">
+                    <p>Non lasciare i tuoi soldi fermi sul conto.</p>
+                    <a href="IL_TUO_LINK_AFFILIATO" class="cta-button">Inizia a Investire Oggi</a>
+                </div>
+                <div class="chart-container" style="position: relative; height:00px; width:100%; margin-top:20px;">
+                    <canvas id="growthChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+        <section class="seo-content" style="max-width: 900px; margin: 40px auto; line-height: 1.6;">
+    <h2>Perché calcolare l'interesse composto per la tua pensione?</h2>
+    <p>
+        L'<b>interesse composto</b> è definito come l'ottava meraviglia del mondo. A differenza dell'interesse semplice, esso permette ai tuoi guadagni di generare ulteriori guadagni. In ambito previdenziale, iniziare anche solo 5 anni prima può fare una differenza di decine di migliaia di euro sul capitale finale.
+    </p>
+
+    <h3>Come colmare il gap della pensione pubblica</h3>
+    <p>
+        In Italia, il tasso di sostituzione (ovvero quanto riceverai rispetto all'ultimo stipendio) è in calo. Utilizzare un <b>simulatore di pensione</b> ti permette di capire quanto dovresti investire privatamente in un fondo pensione o in un piano di accumulo (PAC) per mantenere lo stesso stile di vita.
+    </p>
+
+    
+
+    <h3>Strategie per massimizzare il rendimento</h3>
+    <ul>
+        <li><b>Inizia presto:</b> Il tempo è più importante della quantità di denaro investita.</li>
+        <li><b>Reinvesti i dividendi:</b> Non prelevare i guadagni, lasciali lavorare nel tempo.</li>
+        <li><b>Attenzione ai costi:</b> Scegli piattaforme e broker con commissioni basse per non erodere il tuo capitale.</li>
+    </ul>
+</section>
+
+<section class="articles-grid">
+    <div class="article-card">
+        <h3>Perché il tempo batte il capitale</h3>
+        <p>
+            L'<strong>interesse composto</strong> è la forza più potente della finanza. Iniziando a investire a 25 anni invece che a 35, puoi raddoppiare il capitale finale con metà dello sforzo. La costanza e l'orizzonte temporale sono i tuoi alleati principali per raggiungere la <strong>libertà finanziaria</strong>.
+        </p>
+        <a href="#" class="read-more">Leggi la guida completa →</a>
+    </div>
+
+    <div class="article-card">
+        <h3>Colmare il Gap Previdenziale</h3>
+        <p>
+            La pensione pubblica potrebbe non bastare. Il "gap previdenziale" è la differenza tra il tuo ultimo stipendio e l'assegno dell'INPS. Calcolare oggi quanto risparmiare in un <strong>fondo pensione</strong> o in un PAC è il primo passo per non dover rinunciare al proprio stile di vita in futuro.
+        </p>
+        <a href="#" class="read-more">Scopri i migliori fondi →</a>
+    </div>
+</section>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h4>Pensione Pro</h4>
+            <p>Strumenti gratuiti per pianificare il tuo futuro finanziario con consapevolezza.</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Link Utili</h4>
+            <ul>
+                <li><a href="#" onclick="openPrivacy()">Gestione Privacy</a></li>
+                <li><a href="#">Guida all'Interesse Composto</a></li>
+                <li><a href="#">Migliori Broker 2026</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Contatti & Social</h4>
+            <div class="social-links">
+                <a href="#">LinkedIn</a>
+                <a href="#">YouTube</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2026 Pensione Pro. Tutti i diritti riservati.</p>
+        <p class="disclaimer">
+            <strong>Disclaimer:</strong> Le simulazioni fornite hanno scopo puramente illustrativo e non costituiscono sollecitazione al pubblico risparmio o consulenza finanziaria. I rendimenti passati non sono garanzia di risultati futuri.
+        </p>
+    </div>
+</footer>
+
+
+
+
+    
+
+    <?---------------privacy-------------------------------->
+
+<div id="privacy-trigger" onclick="openPrivacy()">
+    <img src="https://cdn-icons-png.flaticon.com/512/545/545661.png" alt="Privacy" width="20">
+</div>
+
+<div id="privacy-banner" class="privacy-overlay">
+    <div class="privacy-content">
+        <div class="text">
+            <h3>Gestione Privacy</h3>
+            <p>Accetta i cookie per visualizzare i grafici avanzati e i consigli personalizzati (pubblicità).</p>
+        </div>
+        <div class="privacy-buttons">
+            <button onclick="saveConsent('all')" class="btn-privacy">Accetta tutti</button>
+            <button onclick="saveConsent('essential')" class="btn-privacy">Solo necessari</button>
+        </div>
+    </div>
+</div>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
